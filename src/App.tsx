@@ -2,16 +2,13 @@ import { Header } from './components/Header';
 import { Footer } from './components/Footer';
 import { Sidebar } from './components/Sidebar';
 import WorkingPlace from "./pages/WorkingPlace";
+import { TabsProvider } from './context/TabsContext';
 import './App.css'
 
-
 function App() {
-  
-
   return (
-    <>
-     {/*<div className="min-h-screen bg-gradient-to-br from-slate-900 via-purple-900 to-slate-900">*/}
-      <div className="min-h-screen "> {/*relative overflow-hidden*/}
+    <TabsProvider>
+    <div className="min-h-screen grid grid-rows-[auto_1fr_auto]">
       {/* Анимированный фон */}
       <div
         className="fixed inset-0 -z-10 animate-gradient"
@@ -20,18 +17,20 @@ function App() {
           backgroundSize: '400% 400%',
         }}
       />
-      
+
       <Header />
-      <div className="flex">
+
+      {/* Основная сетка: боковая панель + контент */}
+      <div className="grid grid-cols-[auto_1fr] pt-4 items-start">   {/* ← отступ сверху 1rem */}
         <Sidebar />
-        <main className="flex-1 p-8 text-white">
+        <main className="text-white">   {/* ← без margin-top, наследует pt-4 от родителя */}
           <WorkingPlace />
         </main>
       </div>
+
       <Footer />
     </div>
-       
-    </>
+    </TabsProvider>
   )
 }
 

@@ -1,5 +1,15 @@
 @import "tailwindcss";
 
+/* Подключение шрифтов Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,100..900&family=JetBrains+Mono:wght@100..800&display=swap');
+
+/* Расширение темы Tailwind для шрифтов */
+@theme {
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+}
+
+
 @layer utilities {
   .animate-gradient {
     background-size: 300% 300%;
